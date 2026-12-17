@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <div class="brand-header" style="padding: 0; margin-bottom: 0;">
+        <a href="/index.html" class="brand-logo">
+          <span class="brand-mark">P</span>
+          <span>Pulse</span>
+        </a>
+        <button type="button" class="icon-btn" data-theme-toggle title="Toggle theme">
+          <span data-theme-icon></span>
+        </button>
+      </div>
+
+      <div style="max-width: 460px;">
+        <p class="editorial-kicker" style="margin-bottom: 14px;">
+          Editorial Social Community
+        </p>
+        <h1 style="font-family: var(--font-display); font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 18px;">
+          Thoughtful dispatches, without the noise.
+        </h1>
+        <p style="color: var(--text-secondary); font-size: 1rem; margin: 0; line-height: 1.65;">
+          A quiet, high-craft space for builders, designers, and writers to publish notes, share visual work, and follow meaningful conversations.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 20px;">
+        <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+          WARM PAPER · OBSIDIAN
+        </span>
+        <a href="/index.html" class="btn btn-secondary btn-sm">Browse Explore as Guest →</a>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div style="margin-bottom: 20px;">
+          <a href="/index.html" class="brand-logo" style="font-size: 1.35rem; margin-bottom: 14px; display: inline-flex;">
+            <span class="brand-mark" style="width: 22px; height: 22px; font-size: 0.78rem;">P</span>
+            <span>Pulse</span>
+          </a>
+          <div class="feed-tabs" style="border-bottom: 1px solid var(--border);">
+            <button type="button" id="tab-login" class="tab-btn active">Log in</button>
+            <button type="button" id="tab-register" class="tab-btn">Create account</button>
+          </div>
+        </div>
+
+        <div id="auth-error" class="form-error" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-identifier" class="form-label">Username or Email</label>
+            <input id="login-identifier" type="text" class="form-input" placeholder="aarav_dev or aarav@pulse.demo" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <div class="password-field-wrap">
+              <input id="login-password" type="password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+              <button type="button" class="password-toggle-btn" data-toggle-password="login-password" aria-label="Show password" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+            Log in to Pulse
+          </button>
+        </form>
+
+        <form id="register-form" hidden novalidate>
+          <div class="form-group">
+            <label for="reg-username" class="form-label">Username</label>
+            <input id="reg-username" type="text" class="form-input" placeholder="alex_morgan" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="reg-display-name" class="form-label">Display Name</label>
+            <input id="reg-display-name" type="text" class="form-input" placeholder="Alex Morgan" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email</label>
+            <input id="reg-email" type="email" class="form-input" placeholder="alex@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password (min 8 characters)</label>
+            <div class="password-field-wrap">
+              <input id="reg-password" type="password" class="form-input" placeholder="••••••••" required autocomplete="new-password" />
+              <button type="button" class="password-toggle-btn" data-toggle-password="reg-password" aria-label="Show password" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+            Create account
+          </button>
+        </form>
+
+        <div style="margin-top: 20px; text-align: center; font-size: 0.84rem; color: var(--text-muted);">
+          <a href="/index.html" style="color: var(--accent-text); font-weight: 600;">Continue browsing Explore →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
