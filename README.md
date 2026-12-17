@@ -53,6 +53,7 @@
    * `MONGO_URI=<your-mongodb-atlas-connection-string>`
    * `JWT_SECRET=<strong-random-secret-key>`
    * `JWT_EXPIRES_IN=7d`
+   * `UPLOADS_DIR` *(optional — defaults to `./uploads`; set to your persistent disk mount path in production, e.g., `/var/data/pulse-uploads`)*
 
 3. **Start the application:**
    * **Development (auto-reload):**
@@ -73,6 +74,23 @@ Run the full automated test suite (`node:test`):
 ```bash
 npm test
 ```
+
+---
+
+## Deploying on Render
+
+1. Connect your GitHub repository (`pulse-social`) as a **Web Service** on Render (or deploy via the included `render.yaml` Blueprint).
+2. Use:
+   * **Build Command:** `npm install`
+   * **Start Command:** `npm start`
+   * **Health Check Path:** `/api/health`
+3. Add the following **Environment Variables** in Render:
+   * `NODE_ENV=production`
+   * `MONGO_URI=<your-mongodb-atlas-uri>`
+   * `JWT_SECRET=<strong-random-secret>`
+   * `JWT_EXPIRES_IN=7d`
+   * `UPLOADS_DIR=/var/data/pulse-uploads` *(when using a Render Persistent Disk mounted at `/var/data/pulse-uploads`)*
+4. In **MongoDB Atlas → Network Access**, allow Render's outbound IPs (or `0.0.0.0/0` if using Render dynamic outbound IPs).
 
 ---
 

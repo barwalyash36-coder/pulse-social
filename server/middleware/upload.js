@@ -4,7 +4,9 @@ const crypto = require('crypto');
 const multer = require('multer');
 const AppError = require('../utils/AppError');
 
-const UPLOADS_ROOT = path.resolve(__dirname, '../../uploads');
+const UPLOADS_ROOT = process.env.UPLOADS_DIR
+  ? path.resolve(process.env.UPLOADS_DIR)
+  : path.resolve(__dirname, '../../uploads');
 const AVATARS_DIR = path.join(UPLOADS_ROOT, 'avatars');
 const POSTS_DIR = path.join(UPLOADS_ROOT, 'posts');
 
