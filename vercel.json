@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://pulse-social-i2pt.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://pulse-social-i2pt.onrender.com/uploads/:path*"
+    }
+  ]
+}
